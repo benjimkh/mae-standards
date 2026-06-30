@@ -1,0 +1,40 @@
+# OS
+.DS_Store
+.DS_Store?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Python
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.py[cod]
+.Python
+.env
+.venv/
+venv/
+env/
+pip-wheel-metadata/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# Logs (local only — do not ignore Brain logs which are part of governance)
+*.log
+
+# NOTE: Do NOT ignore _workspace/ contents.
+# _workspace/_rejected/ must be committed — it is institutional memory.
+# _workspace/_pending/ and _workspace/_deferred/ should also be tracked
+# so stewards can review candidates on any machine.

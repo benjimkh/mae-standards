@@ -1,0 +1,56 @@
+# Agent Registry — OBS-001 v1.0
+#
+# INVARIANT: agents never make binding decisions.
+# The `decides` field MUST always be an empty list for every agent.
+# Agents inform. Humans decide. This is non-negotiable.
+#
+# All agent writes must pass through the Write Gate.
+# gate: write-gate-required means the agent cannot bypass the 7-step validation.
+
+version: "1.0"
+last_updated: "[REQUIRED] YYYY-MM-DD"
+
+agents:
+  pa-agent:
+    name: "[REQUIRED] Organization PA Agent"
+    type: "personal-assistant"
+    model: "[REQUIRED] e.g. claude-sonnet-4-6"
+    transport: "[REQUIRED] e.g. telegram | slack | api"
+    reads:
+      - domain: all
+        ko_types: [entity, claim, relationship, evidence, inference]
+    writes:
+      - domain: operations
+        ko_types: [claim, evidence]
+        gate: write-gate-required
+      - domain: people
+        ko_types: [claim]
+        gate: write-gate-required
+    decides: []  # INVARIANT: agents never make binding decisions
+    constraints:
+      - "All writes require Write Gate passage"
+      - "Cannot resolve disputes"
+      - "Cannot modify governance files"
+      - "Cannot supersede KOs without steward approval"
+    status: active
+    specification: "[REQUIRED] path to agent spec, e.g. _agent/pa-agent-spec.md"
+
+  knowledge-engineer:
+    name: "Knowledge Engineer Agent"
+    type: "knowledge-population"
+    model: "[REQUIRED] e.g. claude-sonnet-4-6"
+    transport: "cli"
+    reads:
+      - domain: all
+        ko_types: [entity, claim, relationship, evidence, inference]
+    writes:
+      - domain: all
+        ko_types: [entity, claim, relationship, evidence, inference]
+        gate: write-gate-required
+    decides: []  # INVARIANT: agents never make binding decisions
+    constraints:
+      - "No synthetic data — only interview-derived or verified facts"
+      - "Must propose KOs via workspace before committing"
+      - "Must search for duplicates before creating"
+      - "Cannot commit without steward confirmation via oba workspace approve"
+    status: active

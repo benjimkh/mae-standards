@@ -1,0 +1,8 @@
+counts:
+  total: 0
+  by_type:
+    entity: 0
+    claim: 0
+    relationship: 0
+    evidence: 0
+    inference: 0

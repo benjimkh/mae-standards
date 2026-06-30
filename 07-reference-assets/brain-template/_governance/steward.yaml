@@ -1,0 +1,49 @@
+# Steward Registry — OBS-001 v1.0
+#
+# Authority scores: 1.0 = highest authority, 0.0 = no authority
+# Trust formula: authority(role) × evidence_quality × freshness × consistency = composite trust
+# A KO's trust score is only as high as the weakest factor.
+
+global_steward:
+  name: "[REQUIRED] Full Name"
+  role: "[REQUIRED] Job Title / Global Brain Steward"
+  contact: "[REQUIRED] email@org.com"
+  appointed_at: "[REQUIRED] YYYY-MM-DD"
+  responsibilities:
+    - "Approve all KO commits"
+    - "Resolve P1 disputes within 24 hours"
+    - "Sign off on weekly health review"
+    - "Maintain domain steward registry"
+    - "Final authority on Write Gate overrides"
+
+# Assign one steward per domain.
+# A person may steward multiple domains.
+# A domain without a named steward is a governance defect.
+domain_stewards:
+  company:
+    steward: "[REQUIRED] Full Name"
+    appointed_at: "[REQUIRED] YYYY-MM-DD"
+
+  people:
+    steward: "[REQUIRED] Full Name"
+    appointed_at: "[REQUIRED] YYYY-MM-DD"
+
+  products:
+    steward: "[REQUIRED] Full Name"
+    appointed_at: "[REQUIRED] YYYY-MM-DD"
+
+  technology:
+    steward: "[REQUIRED] Full Name"
+    appointed_at: "[REQUIRED] YYYY-MM-DD"
+
+  operations:
+    steward: "[REQUIRED] Full Name"
+    appointed_at: "[REQUIRED] YYYY-MM-DD"
+
+  strategy:
+    steward: "[REQUIRED] Full Name"
+    appointed_at: "[REQUIRED] YYYY-MM-DD"
+
+  risks:
+    steward: "[REQUIRED] Full Name"
+    appointed_at: "[REQUIRED] YYYY-MM-DD"

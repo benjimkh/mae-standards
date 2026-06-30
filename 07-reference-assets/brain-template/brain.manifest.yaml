@@ -1,0 +1,49 @@
+# OBA Brain Manifest — OBS-001 v1.0
+# Fill in all [REQUIRED] fields before running `oba verify --level=fast`
+# brain_id is IMMUTABLE after first git commit — choose carefully
+
+brain_id: "[REQUIRED] your-org-brain#xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx"
+# Format: {slug}#{UUID4}
+# Example: acme-brain#a3f7c2d1-8b4e-4f9a-b6d2-1c5e8a9f3b7d
+# Generate UUID4: python3 -c "import uuid; print(uuid.uuid4())"
+
+brain_version: "0.1.0"
+oba_version: "1.0-patch1"
+obs_version: "1.0"
+
+created_at_utc: "[REQUIRED] YYYY-MM-DDTHH:MM:SSZ"
+# Example: 2026-01-15T09:00:00Z
+
+name: "[REQUIRED] Your Organization Brain"
+# Example: "Acme Corp Organizational Brain"
+
+description: "[REQUIRED] One sentence describing this Brain's purpose and scope."
+# Example: "Organizational memory for Acme Corp — engineering, product, and operations knowledge."
+
+steward:
+  name: "[REQUIRED] Full Name"
+  role: "[REQUIRED] Job Title / Global Brain Steward"
+  contact: "[REQUIRED] email@org.com"
+
+domains:
+  - company
+  - people
+  - products
+  - technology
+  - operations
+  - strategy
+  - risks
+  # Add or remove domains to match your organization.
+  # Every domain listed here must have a corresponding directory.
+
+health_log_path: "_governance/health-log.md"
+
+conformance_level: "core"
+# Options: core | protocol | governance | full
+# Start with "core". Increase as you implement more OBA requirements.
+
+federation:
+  enabled: false
+  brain_namespace: "[REQUIRED] your-org"
+  # brain_namespace: short slug identifying this Brain in a federated network
+  # Example: "acme" — used as prefix in cross-Brain KO references

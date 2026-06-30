@@ -1,0 +1,72 @@
+# Domain Registry — OBS-001 v1.0
+#
+# ko_target: Estimate how many KOs you expect in this domain at operational readiness.
+# Start with 20-50 for most domains. Adjust after your first population cycle.
+# ko_count is auto-updated by `oba commit` — do not edit manually.
+
+version: "1.0"
+last_updated: "[REQUIRED] YYYY-MM-DD"
+
+domains:
+  - slug: company
+    description: "[REQUIRED] e.g. Company identity — legal entity, brand, history, geographic presence"
+    steward: "[REQUIRED] Full Name"
+    status: active
+    phase: 1
+    ko_target: "[REQUIRED] e.g. 25"
+    ko_count: 0
+    priority: 1
+
+  - slug: people
+    description: "[REQUIRED] e.g. Human actors — employees, roles, responsibilities, reporting structure"
+    steward: "[REQUIRED] Full Name"
+    status: active
+    phase: 1
+    ko_target: "[REQUIRED] e.g. 30"
+    ko_count: 0
+    priority: 2
+
+  - slug: products
+    description: "[REQUIRED] e.g. Client applications, features, revenue streams, user-facing surfaces"
+    steward: "[REQUIRED] Full Name"
+    status: active
+    phase: 1
+    ko_target: "[REQUIRED] e.g. 35"
+    ko_count: 0
+    priority: 3
+
+  - slug: technology
+    description: "[REQUIRED] e.g. Backend services, infrastructure, architecture, systems, integrations"
+    steward: "[REQUIRED] Full Name"
+    status: active
+    phase: 1
+    ko_target: "[REQUIRED] e.g. 40"
+    ko_count: 0
+    priority: 4
+
+  - slug: operations
+    description: "[REQUIRED] e.g. Business processes, workflows, cadences, operational procedures"
+    steward: "[REQUIRED] Full Name"
+    status: active
+    phase: 1
+    ko_target: "[REQUIRED] e.g. 20"
+    ko_count: 0
+    priority: 5
+
+  - slug: strategy
+    description: "[REQUIRED] e.g. Strategic objectives, priorities, roadmap, success metrics"
+    steward: "[REQUIRED] Full Name"
+    status: active
+    phase: 1
+    ko_target: "[REQUIRED] e.g. 20"
+    ko_count: 0
+    priority: 6
+
+  - slug: risks
+    description: "[REQUIRED] e.g. Known risks, technical debt, open issues, key dependencies"
+    steward: "[REQUIRED] Full Name"
+    status: active
+    phase: 1
+    ko_target: "[REQUIRED] e.g. 20"
+    ko_count: 0
+    priority: 7

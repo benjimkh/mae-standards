@@ -1,0 +1,66 @@
+# Authority Registry — OBS-001 v1.0
+#
+# Authority scores by role, used in the trust score calculation:
+#   trust = authority(role) × evidence_quality × freshness × consistency
+# Scale: 0.0 (no authority) to 1.0 (highest authority)
+#
+# Agents must have decides: [] — agents inform, humans decide.
+# This is an OBA invariant. Never add entries to decides for any agent.
+
+version: "1.0"
+last_updated: "[REQUIRED] YYYY-MM-DD"
+
+roles:
+  ceo:
+    title: "Chief Executive Officer"
+    authority_score: 1.0
+    domains: [company, strategy, people, products, operations, risks]
+    holder: "[REQUIRED] Full Name"
+
+  cto:
+    title: "Chief Technology Officer"
+    authority_score: 1.0
+    domains: [technology, products, strategy, risks, operations]
+    holder: "[REQUIRED] Full Name"
+
+  global_brain_steward:
+    title: "Global Brain Steward"
+    authority_score: 0.95
+    domains: [company, people, products, technology, operations, strategy, risks]
+    holder: "[REQUIRED] Full Name"
+
+  tech_lead:
+    title: "Technical Lead"
+    authority_score: 0.85
+    domains: [technology, operations, risks]
+    holder: "[REQUIRED] Full Name or leave as role"
+
+  senior_engineer:
+    title: "Senior Engineer"
+    authority_score: 0.80
+    domains: [technology, operations]
+    holder: "role"  # Multiple holders — set per KO
+
+  engineer:
+    title: "Engineer"
+    authority_score: 0.75
+    domains: [technology]
+    holder: "role"
+
+  # Agent authority scores
+  # Agents have lower authority than humans by design.
+  # All agent writes require Write Gate passage.
+  pa_agent:
+    title: "PA Agent (AI)"
+    authority_score: 0.50
+    domains: []
+    holder: "pa-agent"
+    decides: []  # INVARIANT: agents never decide
+
+  knowledge_engineer:
+    title: "Knowledge Engineer (AI)"
+    authority_score: 0.70
+    domains: [company, people, products, technology, operations, strategy, risks]
+    holder: "knowledge-engineer"
+    decides: []  # INVARIANT: agents never decide
+    note: "KOs created by knowledge engineer require human steward confirmation via workspace"
